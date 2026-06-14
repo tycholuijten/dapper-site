@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapper — B2B Marketing Agency</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0D0D0D;
+            --bg-2: #141414;
+            --bg-3: #1C1C1C;
+            --text: #FFFFFF;
+            --text-muted: #888888;
+            --accent: #FF6B2B;
+            --accent-light: #FF8C55;
+            --border: #242424;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: rgba(13,13,13,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            background: var(--text);
+            color: var(--bg);
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover { opacity: 0.85; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,107,43,0.1), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content { max-width: 900px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,107,43,0.08);
+            border: 1px solid rgba(255,107,43,0.25);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 7.5vw, 96px);
+            font-weight: 700;
+            line-height: 1.03;
+            letter-spacing: -3px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.65;
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .btn-ghost:hover { color: var(--text); }
+
+        /* Stats bar */
+        .stats-bar {
+            background: var(--bg-2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 36px 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 20px;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-number {
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        section { padding: 100px 60px; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .section-sub {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.65;
+            margin-bottom: 56px;
+        }
+
+        /* Demand cards */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .demand-card {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+        }
+
+        .demand-card h3 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            margin-bottom: 16px;
+        }
+
+        .demand-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .results-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .results-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .results-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .niche-tag {
+            display: inline-block;
+            background: rgba(255,107,43,0.1);
+            border: 1px solid rgba(255,107,43,0.2);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Services */
+        .services-section { background: var(--bg-2); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .service-card {
+            background: var(--bg-2);
+            padding: 40px 36px;
+            transition: background 0.2s;
+        }
+
+        .service-card:hover { background: var(--bg-3); }
+
+        .service-icon {
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* Cases */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .case-card {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .case-metric {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .case-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .case-quote {
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 16px;
+            color: var(--text);
+            font-style: italic;
+        }
+
+        .case-author {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .case-author strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 2px;
+            font-style: normal;
+        }
+
+        /* About */
+        .about-section { background: var(--bg-2); }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 0;
+        }
+
+        .diff-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 24px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .diff-check {
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        /* How it works */
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .how-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--border);
+            letter-spacing: -3px;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .how-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .how-item p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+        }
+
+        .testimonial-quote {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .quote-mark {
+            color: var(--accent);
+            font-size: 32px;
+            line-height: 0.5;
+            vertical-align: -12px;
+            margin-right: 2px;
+        }
+
+        .testimonial-author {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .testimonial-author strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 130px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px; height: 500px;
+            background: radial-gradient(ellipse, rgba(255,107,43,0.07), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(36px, 5vw, 68px);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 44px;
+        }
+
+        .btn-primary-lg {
+            background: var(--accent);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-primary-lg:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-2);
+            border-top: 1px solid var(--border);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-top: 12px;
+        }
+
+        footer h5 {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        .footer-bottom {
+            background: var(--bg-2);
+            border-top: 1px solid var(--border);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="nav-logo">Dapper</a>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a free call</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">B2B Marketing Agency of Europe</div>
+        <h1>We build <em>marketing engines</em><br>for B2B brands</h1>
+        <p class="hero-sub">
+            100+ B2B companies trust us to grow their pipeline, shorten sales cycles, and become
+            <span class="niche-tag">Niche Famous™</span> in their market.
+        </p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Book a free call</a>
+            <a href="#cases" class="btn-ghost">See our results →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">B2B companies served</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">600%</div>
+        <div class="stat-label">Max SQL increase achieved</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">300%</div>
+        <div class="stat-label">MQL pipeline growth in 6 months</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">25+</div>
+        <div class="stat-label">B2B specialists on your team</div>
+    </div>
+</div>
+
+<!-- Demand Gen & Capture -->
+<section id="services">
+    <div class="container">
+        <div class="section-label">Our Approach</div>
+        <h2 class="section-title">Demand Gen & Demand Capture</h2>
+        <p class="section-sub">
+            Most agencies only chase the 3% actively searching. We build engines that capture demand now — and generate it for the future.
+        </p>
+        <div class="two-col">
+            <div class="demand-card">
+                <div class="section-label" style="margin-bottom: 12px;">97% of your market</div>
+                <h3>Demand Generation</h3>
+                <p>
+                    B2B buyers buy differently — you can't force a need. But when a need arises, you want to be the first one your prospect thinks of. We make you <span class="niche-tag">Niche Famous™</span> in your category with content so good your ICP can't ignore it.
+                </p>
+                <ul class="results-list">
+                    <li>Growing pipeline</li>
+                    <li>Shorter sales cycles</li>
+                    <li>Better ICP-fit inbound leads</li>
+                    <li>Compounding brand building</li>
+                </ul>
+            </div>
+            <div class="demand-card">
+                <div class="section-label" style="margin-bottom: 12px;">3% ready to buy now</div>
+                <h3>Demand Capture</h3>
+                <p>
+                    When your prospects are ready to buy, they research solutions themselves. You need to own every touchpoint — from Google to Reddit to LLMs — that stands between their search and your sales call.
+                </p>
+                <ul class="results-list">
+                    <li>More inbound pipeline</li>
+                    <li>Lower acquisition costs</li>
+                    <li>Higher conversion rates</li>
+                    <li>Better ICP-fit inbound leads</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-label">What we do</div>
+        <h2 class="section-title">The full marketing engine</h2>
+        <p class="section-sub">Every service we offer is designed to compound. Content fuels ads. Ads fuel retargeting. SEO feeds LLMs. We build all of it.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">✍️</span>
+                <h4>LinkedIn Thought Leadership</h4>
+                <p>Ghostwriting and coaching for your subject matter experts. 2.75× more impressions than company pages. 1 post per week, per SME — we own the entire process.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🎨</span>
+                <h4>Creative Asset Production</h4>
+                <p>Full-spectrum content production from strategy to ideation to creation. Our in-house creative team works closely with content marketing with tight feedback loops.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🎬</span>
+                <h4>Video Content Creation</h4>
+                <p>Quarterly on-location shoots in Rotterdam or at your office. Online recordings every 6 weeks. Motion design that turns complex SaaS ideas into engaging visuals.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📣</span>
+                <h4>LinkedIn Advertising</h4>
+                <p>The highest-ROI paid channel for B2B. Thought leadership ads on personal profiles, ABM targeting, retargeting funnels. Full setup and ongoing optimization.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📱</span>
+                <h4>Meta & Google Ads</h4>
+                <p>Retarget your LinkedIn audience on Meta at 5× lower CPCs. YouTube and Display campaigns for top-of-funnel coverage. Full funnel, fully managed.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🔍</span>
+                <h4>Google Search Ads</h4>
+                <p>Capture active demand the moment prospects search. AI-powered workflows for high-frequency ad testing, negative keyword management, and n-gram analysis.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🤖</span>
+                <h4>SEO & GEO Optimization</h4>
+                <p>Rank on Google and get cited by ChatGPT, Claude, and Perplexity. Technical SEO, content creation, and LLM visibility — the 4 pillars of B2B search in 2026.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">⚡</span>
+                <h4>Multichannel Outbound</h4>
+                <p>Clay + Lemlist automation sending 140+ personalized messages per week per profile. AI-enriched targeting, signal-based outreach, zero effort from your sales team.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📈</span>
+                <h4>CRO & Measurement</h4>
+                <p>Landing page optimization, CRM data integrations, real-time dashboards, and self-reported attribution. We tie every euro of spend to real pipeline.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cases -->
+<section id="cases">
+    <div class="container">
+        <div class="section-label">Results</div>
+        <h2 class="section-title">What we actually deliver</h2>
+        <p class="section-sub">Not promises — pipeline. Numbers from real clients, not case study cherry-picks.</p>
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-metric">600%</div>
+                <div class="case-label">Increase in Sales Qualified Leads</div>
+                <p class="case-quote">"They really ensured that in this digital world of noise, we would stand out."</p>
+                <div class="case-author">
+                    <strong>Reza Schott</strong>Head of Marketing
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-metric">81%</div>
+                <div class="case-label">QoQ lead growth — 8× above the original 10% target</div>
+                <p class="case-quote">"We have leads come in that say they saw our content on LinkedIn for the first time."</p>
+                <div class="case-author">
+                    <strong>Aidan Wilson</strong>Product Marketing Manager
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-metric">300%</div>
+                <div class="case-label">MQL pipeline growth in 6 months</div>
+                <p class="case-quote">"We tripled our MQLs working with Dapper."</p>
+                <div class="case-author">
+                    <strong>Hoang Pham</strong>Head of Marketing
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-metric">54%</div>
+                <div class="case-label">Increase in pipeline, +227% engagement across channels</div>
+                <p class="case-quote">"After working with Dapper for 1.5 years, we doubled our inbound demo requests and doubled our ARR."</p>
+                <div class="case-author">
+                    <strong>Eelco Bulten</strong>Director, Global Marketing
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-metric">400%</div>
+                <div class="case-label">Increase in MQLs, 133% organic traffic growth</div>
+                <p class="case-quote">"Since we started with Dapper we finally have prospects reaching out to us, instead of relying on outbound."</p>
+                <div class="case-author">
+                    <strong>George Borst</strong>Business Development Lead
+                </div>
+            </div>
+            <div class="case-card">
+                <div class="case-metric">60%</div>
+                <div class="case-label">Average win rate on inbound leads generated for Bluebird</div>
+                <p class="case-quote">"This is the first marketing agency I've worked with where I see results."</p>
+                <div class="case-author">
+                    <strong>Machiel Kunst</strong>Founder/CEO
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Dapper -->
+<section id="about" class="about-section">
+    <div class="container">
+        <div class="section-label">Why Dapper</div>
+        <h2 class="section-title">We're different<br>from other agencies</h2>
+        <p class="section-sub">Not a claim — a structural difference. Here's what sets us apart.</p>
+        <div class="diff-grid">
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>We specialize exclusively in B2B — no consumer brand distractions</span>
+            </div>
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>We approach marketing holistically but bring deep channel expertise</span>
+            </div>
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>We practice what we preach — we use the same playbook on ourselves</span>
+            </div>
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>25+ specialists across nationalities working as one team</span>
+            </div>
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>We work as an extension of your team — not a vendor relationship</span>
+            </div>
+            <div class="diff-item">
+                <span class="diff-check">✓</span>
+                <span>Bi-weekly strategy calls, always-on Slack support, quarterly zoom-outs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section>
+    <div class="container">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">Your dedicated demand team</h2>
+        <p class="section-sub">We build a custom team of world-class B2B specialists around your goals — not a generic account manager handing off to juniors.</p>
+        <div class="how-grid">
+            <div class="how-item">
+                <div class="how-number">01</div>
+                <h4>Strategy & Onboarding</h4>
+                <p>Weeks 1–3: ICP definition, competitor analysis, content audit, 3–5 client interviews, thought leadership training, and a full demand gen + capture strategy with KPIs set before anything launches.</p>
+            </div>
+            <div class="how-item">
+                <div class="how-number">02</div>
+                <h4>Build & Launch</h4>
+                <p>We launch every channel simultaneously — content, ads, SEO, outbound — with tight feedback loops. Bi-weekly sprints with clear experiments, results reviewed, and next bets defined.</p>
+            </div>
+            <div class="how-item">
+                <div class="how-number">03</div>
+                <h4>Measure & Scale</h4>
+                <p>Real-time dashboards, CRM-connected attribution, and quarterly zoom-outs. We scale what works and kill what doesn't — fast. You always know exactly where the pipeline is coming from.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section style="background: var(--bg-2);">
+    <div class="container">
+        <div class="section-label">What clients say</div>
+        <h2 class="section-title">Don't take our word for it</h2>
+        <div class="testimonials-grid" style="margin-top: 52px;">
+            <div class="testimonial-card">
+                <p class="testimonial-quote"><span class="quote-mark">"</span>Proactive, knowledgeable, and fast. Working with them gave us confidence and made the collaboration genuinely enjoyable.</p>
+                <div class="testimonial-author">
+                    <strong>Froukje Heres</strong>Interim Global Marketing Manager
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote"><span class="quote-mark">"</span>Dapper constantly improves results in a proactive and very structured way; this makes the company stand out.</p>
+                <div class="testimonial-author">
+                    <strong>Samantha Perkins</strong>Director Marketing EMEA
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote"><span class="quote-mark">"</span>I know exactly what to expect from the Dapper team. They move fast, deliver good quality, and make clear decisions.</p>
+                <div class="testimonial-author">
+                    <strong>Angela Hordijk</strong>Marketing Manager, Video Collaboration
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote"><span class="quote-mark">"</span>Successful experiments allowed us to form a high-performing lead generation funnel that continues to compound over time.</p>
+                <div class="testimonial-author">
+                    <strong>Jurriaan Bernson</strong>Managing Director, Xebia Academy
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+    <h2>Ready to build your<br>marketing engine?</h2>
+    <p>Book a free strategy call. No pitch deck, no obligation — just an honest conversation about your pipeline.</p>
+    <a href="mailto:tycho.luijten@dapper.agency" class="btn-primary-lg">Book a free call →</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-brand">
+        <a href="#" class="nav-logo">Dapper</a>
+        <p>B2B Marketing Agency of Europe. We build marketing engines for B2B brands. Offices in Rotterdam and Lisbon.</p>
+    </div>
+    <div>
+        <h5>Services</h5>
+        <ul class="footer-links">
+            <li><a href="#services">LinkedIn Thought Leadership</a></li>
+            <li><a href="#services">Creative Production</a></li>
+            <li><a href="#services">Video Content</a></li>
+            <li><a href="#services">LinkedIn Advertising</a></li>
+            <li><a href="#services">Google Ads</a></li>
+            <li><a href="#services">SEO & GEO</a></li>
+            <li><a href="#services">Outbound</a></li>
+            <li><a href="#services">CRO & Measurement</a></li>
+        </ul>
+    </div>
+    <div>
+        <h5>Company</h5>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+    <div>
+        <h5>Contact</h5>
+        <ul class="footer-links">
+            <li><a href="mailto:tycho.luijten@dapper.agency">tycho.luijten@dapper.agency</a></li>
+            <li><a href="https://dapper.agency">dapper.agency</a></li>
+            <li><a href="#">Rotterdam, Netherlands</a></li>
+            <li><a href="#">Lisbon, Portugal</a></li>
+        </ul>
+    </div>
+</footer>
+<div class="footer-bottom">
+    <p>© 2026 Dapper Agency. All rights reserved.</p>
+    <p>dapper.agency</p>
+</div>
+
+</body>
+</html>
